@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHSB Test Platform - O'quvchilar uchun tayyorgarlik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">📚</span>
+                <span>CHSB Platform</span>
+            </div>
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="#" data-page="home" class="nav-link active">Bosh sahifa</a>
+                <a href="#" data-page="tests" class="nav-link">Testlar</a>
+                <a href="#" data-page="subjects" class="nav-link">Fanlar</a>
+                <a href="#" data-page="results" class="nav-link">Natijalar</a>
+                <a href="#" data-page="leaderboard" class="nav-link">Reyting</a>
+                <a href="#" data-page="rules" class="nav-link">Qoidalar</a>
+                <a href="#" data-page="profile" class="nav-link">Profil</a>
+            </div>
+            <div class="navbar-actions">
+                <button class="admin-btn" id="adminBtn" style="display:none;">Admin Panel</button>
+                <button class="logout-btn" id="logoutBtn" style="display:none;">Chiqish</button>
+                <button class="login-btn" id="loginBtn">Kirish</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">CHSB Testlariga Tayyorgarlik</h1>
+                    <p class="hero-subtitle">O'quvchilar uchun zamonaviy va xavfsiz tayyorgarlik platformasi</p>
+                    <button class="cta-button" id="startBtn">Boshlash</button>
+                </div>
+                <div class="hero-illustration">
+                    <div class="floating-card card-1">📖</div>
+                    <div class="floating-card card-2">✏️</div>
+                    <div class="floating-card card-3">🎯</div>
+                </div>
+            </section>
+
+            <section class="features">
+                <h2>Platformaning Afzalliklari</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">⚡</span>
+                        <h3>Tez va Bemalol</h3>
+                        <p>Istalgan vaqtda, istalgan joydan test yechish</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🛡️</span>
+                        <h3>Xavfsiz</h3>
+                        <p>Yuqori darajadagi anti-cheating tizimi</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">📊</span>
+                        <h3>Batafsil Tahlil</h3>
+                        <p>Natijalar va o'zini tubdan tushunish</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🏆</span>
+                        <h3>Reyting Jadvali</h3>
+                        <p>Boshqa o'quvchilar bilan muqoyasa qiling</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Login/Register Modal -->
+        <div id="authModal" class="modal" style="display:none;">
+            <div class="modal-content auth-modal">
+                <button class="close-btn" id="closeAuthModal">&times;</button>
+                
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form active">
+                    <h2>Hisobga Kirish</h2>
+                    <form id="loginFormElement" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">Email:</label>
+                            <input type="email" id="loginEmail" required placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Parol:</label>
+                            <input type="password" id="loginPassword" required placeholder="Parolni kiriting">
+                        </div>
+                        <button type="submit" class="btn-primary">Kirish</button>
+                    </form>
+                    <p class="auth-switch">Hisobingiz yo'qmi? <a href="#" onclick="switchAuthForm('register')">Ro'yxatdan o'tish</a></p>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-form">
+                    <h2>Ro'yxatdan O'tish</h2>
+                    <form id="registerFormElement" onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="regName">Ism:</label>
+                            <input type="text" id="regName" required placeholder="Sizning ismingiz">
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email:</label>
+                            <input type="email" id="regEmail" required placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Parol:</label>
+                            <input type="password" id="regPassword" required placeholder="Kuchli parol">
+                        </div>
+                        <div class="form-group">
+                            <label for="regConfirmPassword">Parolni Tasdiqlash:</label>
+                            <input type="password" id="regConfirmPassword" required placeholder="Parolni takrorlang">
+                        </div>
+                        <button type="submit" class="btn-primary">Ro'yxatdan O'tish</button>
+                    </form>
+                    <p class="auth-switch">Allaqachon ro'yxatdan o'tdingizmi? <a href="#" onclick="switchAuthForm('login')">Kirish</a></p>
+                </div>
+
+                <!-- Verify OTP Form -->
+                <div id="verifyForm" class="auth-form">
+                    <h2>Emailni Tasdiqlash</h2>
+                    <form id="verifyFormElement" onsubmit="handleVerify(event)">
+                        <p>Emailingizga kod yuborildi. Kodni kiriting:</p>
+                        <div class="form-group">
+                            <label for="verifyCode">Tasdiqlash Kodi:</label>
+                            <input type="text" id="verifyCode" required placeholder="6-raqamli kod">
+                        </div>
+                        <button type="submit" class="btn-primary">Tasdiqlash</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tests Page -->
+        <div id="tests" class="page">
+            <h2>Testlar</h2>
+            <div class="tests-container" id="testsContainer"></div>
+        </div>
+
+        <!-- Subjects Page -->
+        <div id="subjects" class="page">
+            <h2>Fanlar</h2>
+            <div class="subjects-container" id="subjectsContainer"></div>
+        </div>
+
+        <!-- Test Taking Page -->
+        <div id="testPage" class="page">
+            <div class="test-header">
+                <h2 id="testTitle"></h2>
+                <div class="test-info">
+                    <span id="timerDisplay">Vaqt: 00:00</span>
+                    <span id="progressDisplay">Savol: 0/0</span>
+                </div>
+            </div>
+            <div class="test-content">
+                <div class="question-section" id="questionSection"></div>
+                <div class="test-actions">
+                    <button class="btn-secondary" id="prevBtn" style="display:none;">Oldingi</button>
+                    <button class="btn-primary" id="nextBtn">Keyingi</button>
+                    <button class="btn-danger" id="submitBtn" style="display:none;">Yakunlash</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Page -->
+        <div id="results" class="page">
+            <h2>Natijalar</h2>
+            <div class="results-container" id="resultsContainer"></div>
+        </div>
+
+        <!-- Leaderboard Page -->
+        <div id="leaderboard" class="page">
+            <h2>Reyting Jadvali</h2>
+            <div class="leaderboard-container" id="leaderboardContainer"></div>
+        </div>
+
+        <!-- Rules Page -->
+        <div id="rules" class="page">
+            <h2>Qoidalar</h2>
+            <div class="rules-content">
+                <div class="rule-item">
+                    <h3>📋 Test Qoidalari</h3>
+                    <ul>
+                        <li>Har bir test belgilangan vaqt ichida yakunlanishi kerak</li>
+                        <li>Savollarni istalgan tartibda yechishingiz mumkin</li>
+                        <li>Javoblarni istalgan vaqtda o'zgartirishingiz mumkin</li>
+                        <li>Testi yakunlaganingizdan so'ng natija avtomatik hisoblanadi</li>
+                    </ul>
+                </div>
+                <div class="rule-item">
+                    <h3>🛡️ Fuflash O'tkazmaydi</h3>
+                    <ul>
+                        <li>Sahifani tark etish qat'iy taqiqlanadi</li>
+                        <li>Copy/Paste bloklangan</li>
+                        <li>Developer Tools ishlatish mumkin emas</li>
+                        <li>2-marta sahifani tark etsa test bekor qilinadi</li>
+                        <li>Fokus yo'qolsa hisoblanadi</li>
+                    </ul>
+                </div>
+                <div class="rule-item">
+                    <h3>⚠️ Chetlatish</h3>
+                    <ul>
+                        <li>Qoidalarni buzganlar testi yakunlanmay chetlatiladi</li>
+                        <li>Natija saqlanmaydi va ko'rinmaydi</li>
+                        <li>Qayta test yechishga ruxsat berilmaydi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="page">
+            <h2>Mening Profilim</h2>
+            <div class="profile-container">
+                <div class="profile-info" id="profileInfo"></div>
+                <div class="profile-actions">
+                    <button class="btn-secondary" onclick="openChangePasswordModal()">Parolni O'zgartirish</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="page">
+            <h2>Admin Panel</h2>
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="addQuestion">Savol Qo'shish</button>
+                <button class="tab-btn" data-tab="manageQuestions">Savollarni Boshqarish</button>
+                <button class="tab-btn" data-tab="manageUsers">Foydalanuvchilarni Boshqarish</button>
+                <button class="tab-btn" data-tab="manageAdmins">Adminlarni Boshqarish</button>
+                <button class="tab-btn" data-tab="viewResults">Natijalarni Ko'rish</button>
+            </div>
+
+            <!-- Add Question Tab -->
+            <div id="addQuestion" class="tab-content active">
+                <h3>Yangi Savol Qo'shish</h3>
+                <form id="addQuestionForm" onsubmit="handleAddQuestion(event)">
+                    <div class="form-group">
+                        <label for="qSubject">Fan:</label>
+                        <select id="qSubject" required>
+                            <option value="">Tanlang</option>
+                            <option value="Math">Matematika</option>
+                            <option value="Physics">Fizika</option>
+                            <option value="Chemistry">Kimyo</option>
+                            <option value="Biology">Biologiya</option>
+                            <option value="History">Tarix</option>
+                            <option value="Geography">Geografiya</option>
+                            <option value="Literature">Adabiyot</option>
+                            <option value="English">Ingliz Tili</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="qText">Savol:</label>
+                        <textarea id="qText" required placeholder="Savolni kiriting" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="qImage">Rasm (ixtiyoriy):</label>
+                        <input type="file" id="qImage" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="qOption1">1-Javob:</label>
+                        <input type="text" id="qOption1" required placeholder="Birinchi javob variantini kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label for="qOption2">2-Javob:</label>
+                        <input type="text" id="qOption2" required placeholder="Ikkinchi javob variantini kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label for="qOption3">3-Javob:</label>
+                        <input type="text" id="qOption3" required placeholder="Uchinchi javob variantini kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label for="qOption4">4-Javob:</label>
+                        <input type="text" id="qOption4" required placeholder="To'rtinchi javob variantini kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label for="qCorrect">To'g'ri Javob (1-4):</label>
+                        <select id="qCorrect" required>
+                            <option value="">Tanlang</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="qExplanation">To'g'ri Javob Izohи (ixtiyoriy):</label>
+                        <textarea id="qExplanation" placeholder="To'g'ri javob uchun izoh kiriting" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Savolni Qo'shish</button>
+                </form>
+            </div>
+
+            <!-- Manage Questions Tab -->
+            <div id="manageQuestions" class="tab-content">
+                <h3>Savollarni Boshqarish</h3>
+                <div class="search-box">
+                    <input type="text" id="searchQuestions" placeholder="Savollarni qidirish..." onkeyup="filterQuestions()">
+                </div>
+                <div class="questions-list" id="questionsList"></div>
+            </div>
+
+            <!-- Manage Users Tab -->
+            <div id="manageUsers" class="tab-content">
+                <h3>Foydalanuvchilarni Boshqarish</h3>
+                <div class="search-box">
+                    <input type="text" id="searchUsers" placeholder="Foydalanuvchilarni qidirish..." onkeyup="filterUsers()">
+                </div>
+                <div class="users-list" id="usersList"></div>
+            </div>
+
+            <!-- Manage Admins Tab -->
+            <div id="manageAdmins" class="tab-content">
+                <h3>Adminlarni Boshqarish</h3>
+                <div class="admins-list" id="adminsList"></div>
+            </div>
+
+            <!-- View Results Tab -->
+            <div id="viewResults" class="tab-content">
+                <h3>Natijalarni Ko'rish</h3>
+                <div class="results-table-container" id="resultsTableContainer"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cheating Warning Modal -->
+    <div id="cheatingWarning" class="modal" style="display:none;">
+        <div class="modal-content warning-modal">
+            <h2>⚠️ Ogohlanish</h2>
+            <p>Siz sahifani tark ettingiz! Agar yana bir marta sahifani tark etsa, test bekor qilinadi.</p>
+            <p id="warningCount">Xatoliklar: 1/2</p>
+            <button class="btn-primary" onclick="closeCheatingWarning()">Davom Etish</button>
+        </div>
+    </div>
+
+    <!-- Disqualification Modal -->
+    <div id="disqualifyModal" class="modal" style="display:none;">
+        <div class="modal-content disqualify-modal">
+            <h2>🚫 Chetlatish</h2>
+            <p>Siz testdan chetlatildingiz!</p>
+            <p id="disqualifyReason">Siz qoidalarni buzdingiz.</p>
+            <button class="btn-primary" onclick="returnHome()">Bosh Sahifaga</button>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeChangePasswordModal()">&times;</button>
+            <h2>Parolni O'zgartirish</h2>
+            <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
+                <div class="form-group">
+                    <label for="currentPassword">Hozirgi Parol:</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">Yangi Parol:</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmNewPassword">Parolni Tasdiqlash:</label>
+                    <input type="password" id="confirmNewPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">O'zgartirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Result Details Modal -->
+    <div id="resultDetailsModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeResultDetails()">&times;</button>
+            <div id="resultDetailsContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
